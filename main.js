@@ -5,9 +5,10 @@ const cheerSound = new Audio("cheer.mp3");
 const dino = document.getElementById("dino");
 const nameInput = document.getElementById("name-input");
 const addBtn = document.getElementById("add-btn");
+const ticketBody = document.getElementById("ticket-body");
 
 
-const SPIN_SECONDS = 20; 
+const SPIN_SECONDS = 8; 
 const EXTRA_SPINS = 10; 
 
 
@@ -54,12 +55,57 @@ let myChart = new Chart(wheel, {
   },
 });
 
+//Tabell som viser hvor mange lodd hver person har
+const updateTable = () => {
+  const counts = {};
+  names.forEach((name) => {
+    const key = name.toLowerCase();
+    if (!counts[key]) counts[key] = { name: name, amount: 0 };
+    counts[key].amount += 1;
+  });
+  const rows = Object.values(counts).sort((a, b) => b.amount - a.amount);
+
+  ticketBody.innerHTML = "";
+
+  if (rows.length === 0) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 2;
+    td.textContent = "Ingen navn ennå";
+    tr.appendChild(td);
+    ticketBody.appendChild(tr);
+    return;
+  }
+
+  rows.forEach((row) => {
+    const tr = document.createElement("tr");
+    const nameCell = document.createElement("td");
+    const amountCell = document.createElement("td");
+    nameCell.textContent = row.name;
+    amountCell.textContent = row.amount;
+    tr.appendChild(nameCell);
+    tr.appendChild(amountCell);
+    ticketBody.appendChild(tr);
+  });
+
+  //Totalrad nederst
+  const totalRow = document.createElement("tr");
+  totalRow.className = "total";
+  const totalName = document.createElement("td");
+  const totalAmount = document.createElement("td");
+  totalName.textContent = "Totalt";
+  totalAmount.textContent = names.length;
+  totalRow.appendChild(totalName);
+  totalRow.appendChild(totalAmount);
+  ticketBody.appendChild(totalRow);
+};
 
 const updateWheel = () => {
   myChart.data.labels = [...names];
   myChart.data.datasets[0].data = names.map(() => 1);
   myChart.data.datasets[0].backgroundColor = getColors();
   myChart.update();
+  updateTable();
 };
 
 
@@ -176,3 +222,5 @@ spinBtn.addEventListener("click", () => {
   };
   requestAnimationFrame(animate);
 });
+
+updateTable();

@@ -131,3 +131,97 @@ img {
 #add-btn:hover {
   background-color: #a8005f;
 }
+/* Hjul og lodd-tabell ved siden av hverandre */
+body {
+  height: auto;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2em 0;
+}
+.layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2em;
+  width: 95%;
+  max-width: 70em;
+}
+.wrapper {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  max-height: none;
+  width: 100%;
+  max-width: 34.37em;
+  flex: 1 1 auto;
+}
+
+/* Lodd-boksen til høyre */
+.ticket-panel {
+  position: sticky;
+  top: 2em;
+  z-index: 1;
+  flex: 0 0 18em;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 4em);
+  background-color: #ffffff;
+  padding: 1.5em;
+  border-radius: 1em;
+  box-shadow: 0 4em 5em rgba(74, 0, 40, 0.35);
+}
+.ticket-panel h2 {
+  color: #6b0f3f;
+  font-size: 1.3em;
+  margin-bottom: 0.8em;
+}
+.ticket-table {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border: 2px solid #a8005f;
+  border-radius: 0.5em;
+}
+.ticket-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ticket-table th {
+  position: sticky;
+  top: 0;
+  background-color: #a8005f;
+  color: #f2f7b5;
+  text-align: left;
+  padding: 0.5em 0.8em;
+}
+.ticket-table td {
+  padding: 0.4em 0.8em;
+  color: #6b0f3f;
+  border-top: 1px solid #f0d4e3;
+}
+.ticket-table th:last-child,
+.ticket-table td:last-child {
+  text-align: right;
+}
+.ticket-table tr.total td {
+  font-weight: 600;
+  background-color: #f2f7b5;
+}
+
+/* Smale skjermer: tabellen legger seg under hjulet */
+@media screen and (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  .ticket-panel {
+    position: static;
+    flex: none;
+    width: 100%;
+    max-width: 34.37em;
+    max-height: none;
+  }
+}

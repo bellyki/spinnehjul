@@ -1,3 +1,4 @@
+/* ---------- Grunnoppsett ---------- */
 * {
   padding: 0;
   margin: 0;
@@ -5,18 +6,32 @@
   font-family: "Poppins", sans-serif;
 }
 body {
-  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2em 0;
   background: linear-gradient(135deg, #a8005f, #6b0f3f);
 }
+
+/* ---------- Hjul og tabell ved siden av hverandre ---------- */
+.layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2em;
+  width: 95%;
+  max-width: 70em;
+}
+
+/* ---------- Den hvite boksen med hjulet ---------- */
 .wrapper {
-  width: 90%;
+  position: relative;
+  z-index: 1;
+  width: 100%;
   max-width: 34.37em;
-  max-height: 90vh;
+  flex: 1 1 auto;
   background-color: #ffffff;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  top: 50%;
-  left: 50%;
   padding: 3em;
   border-radius: 1em;
   box-shadow: 0 4em 5em rgba(74, 0, 40, 0.35);
@@ -24,26 +39,18 @@ body {
 .container {
   position: relative;
   width: 100%;
-  height: 100%;
 }
 #wheel {
-  max-height: inherit;
-  width: inherit;
-  top: 0;
+  width: 100%;
   padding: 0;
-}
-@keyframes rotate {
-  100% {
-    transform: rotate(360deg);
-  }
 }
 #spin-btn {
   position: absolute;
   transform: translate(-50%, -50%);
   top: 50%;
   left: 50%;
-  height: 26%;
   width: 26%;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   cursor: pointer;
   border: 0;
@@ -54,7 +61,8 @@ body {
   letter-spacing: 0.1em;
   font-weight: 600;
 }
-img {
+/* Pilen på høyre side */
+.container img {
   position: absolute;
   width: 4em;
   top: 45%;
@@ -67,41 +75,8 @@ img {
   color: #6b0f3f;
   font-weight: 500;
 }
-@media screen and (max-width: 768px) {
-  .wrapper {
-    font-size: 12px;
-  }
-  img {
-    right: -5%;
-  }
-}
 
-
-
-#dino {
-  display: none;
-  position: fixed;
-  top: auto;
-  right: auto;
-  bottom: 1em;
-  left: 37%;
-  width: 25em;
-  z-index: 10;
-  pointer-events: none;
-}
-#dino.dancing {
-  display: block;
-  animation: dino-dance 0.3s steps(1) infinite;
-}
-@keyframes dino-dance {
-  0% {
-    transform: translateX(-50%) scaleX(1);
-  }
-  50%,
-  100% {
-    transform: translateX(-50%) scaleX(-1);
-  }
-}
+/* ---------- Legg til navn ---------- */
 .add-name {
   display: flex;
   gap: 0.5em;
@@ -109,6 +84,7 @@ img {
 }
 #name-input {
   flex: 1;
+  min-width: 0;
   padding: 0.7em 1em;
   border: 2px solid #a8005f;
   border-radius: 2em;
@@ -126,45 +102,19 @@ img {
   color: #f2f7b5;
   font-size: 1em;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 #add-btn:hover {
   background-color: #a8005f;
 }
-/* Hjul og lodd-tabell ved siden av hverandre */
-body {
-  height: auto;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2em 0;
-}
-.layout {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2em;
-  width: 95%;
-  max-width: 70em;
-}
-.wrapper {
-  position: relative;
-  top: auto;
-  left: auto;
-  transform: none;
-  max-height: none;
-  width: 100%;
-  max-width: 34.37em;
-  flex: 1 1 auto;
-}
 
-/* Lodd-boksen til høyre */
+/* ---------- Lodd-tabellen til høyre ---------- */
 .ticket-panel {
   position: sticky;
   top: 2em;
   z-index: 1;
-  flex: 0 0 18em;
+  flex: 0 0 21em;
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - 4em);
@@ -192,26 +142,104 @@ body {
 .ticket-table th {
   position: sticky;
   top: 0;
+  z-index: 1;
   background-color: #a8005f;
   color: #f2f7b5;
   text-align: left;
   padding: 0.5em 0.8em;
 }
+.ticket-table th:nth-child(2) {
+  text-align: right;
+}
 .ticket-table td {
-  padding: 0.4em 0.8em;
+  padding: 0.25em 0.5em;
   color: #6b0f3f;
   border-top: 1px solid #f0d4e3;
 }
-.ticket-table th:last-child,
-.ticket-table td:last-child {
+.ticket-table input {
+  width: 100%;
+  padding: 0.25em 0.4em;
+  border: 1px solid transparent;
+  border-radius: 0.3em;
+  background: transparent;
+  color: #6b0f3f;
+  font-size: 1em;
+}
+.ticket-table input:hover,
+.ticket-table input:focus {
+  border-color: #a8005f;
+  background: #ffffff;
+  outline: none;
+}
+.ticket-table input:disabled {
+  opacity: 0.6;
+}
+.ticket-table .edit-amount {
+  width: 4em;
+  text-align: right;
+}
+.ticket-table .amount-cell {
   text-align: right;
 }
 .ticket-table tr.total td {
   font-weight: 600;
   background-color: #f2f7b5;
 }
+.ticket-table tr.total td:first-child {
+  padding-left: 0.9em;
+}
+.ticket-table tr.total .amount-cell {
+  padding-right: 0.9em;
+}
+.delete-btn {
+  border: 0;
+  background: none;
+  color: #a8005f;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+}
+.delete-btn:hover {
+  color: #d4407f;
+}
+.delete-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
 
-/* Smale skjermer: tabellen legger seg under hjulet */
+/* ---------- Dansende dino (går fra høyre til venstre bak hjulet) ---------- */
+#dino {
+  display: none;
+  position: fixed;
+  bottom: 1em;
+  left: 100%;
+  width: 25em;
+  z-index: 0;
+  pointer-events: none;
+}
+#dino.dancing {
+  display: block;
+  animation: dino-walk 6s linear forwards, dino-dance 0.3s steps(1) infinite;
+}
+@keyframes dino-walk {
+  from {
+    left: 100%;
+  }
+  to {
+    left: -15em;
+  }
+}
+@keyframes dino-dance {
+  0% {
+    transform: scaleX(1);
+  }
+  50%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+
+/* ---------- Mobil og smale skjermer ---------- */
 @media screen and (max-width: 900px) {
   .layout {
     flex-direction: column;
@@ -223,5 +251,13 @@ body {
     width: 100%;
     max-width: 34.37em;
     max-height: none;
+  }
+}
+@media screen and (max-width: 768px) {
+  .wrapper {
+    font-size: 12px;
+  }
+  .container img {
+    right: -5%;
   }
 }
